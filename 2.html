@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KZT Visual — Admin Portfolio Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fcf9f4;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1f1a12;
+      line-height: 1.4;
+    }
+
+    .bg-soft {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, #fff6ed, #ffffff);
+      z-index: -2;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid #ff8c42;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #000000, #ff8c42);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .location {
+      font-size: 0.8rem;
+      color: #5a4a3a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c241e;
+      transition: 0.2s;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .nav-link.active {
+      border-bottom-color: #ff8c42;
+      color: #ff8c42;
+    }
+
+    .nav-link:hover {
+      color: #ff8c42;
+    }
+
+    .instagram-btn {
+      background: #000;
+      color: #ff8c42;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .instagram-btn:hover {
+      background: #ff8c42;
+      color: #000;
+    }
+
+    /* filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.5rem 0 2rem 0;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #ffddbb;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1.5px solid #ffcfaa;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #4a3727;
+    }
+
+    .filter-btn.active-filter {
+      background: #ff8c42;
+      border-color: #ff8c42;
+      color: #000;
+    }
+
+    .filter-btn:hover {
+      background: #ff8c4220;
+      border-color: #ff8c42;
+    }
+
+    /* portfolio grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .portfolio-card {
+      background: white;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 1px solid #ffe0c2;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      border-color: #ff8c42;
+    }
+
+    .media-preview {
+      width: 100%;
+      height: 200px;
+      background: #1a110b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .media-preview img, .media-preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-preview audio {
+      width: 90%;
+    }
+
+    .card-info {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-category {
+      display: inline-block;
+      background: #ff8c4220;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      color: #b45a2a;
+    }
+
+    /* admin only badge */
+    .admin-badge {
+      background: #ff8c42;
+      color: #000;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 700;
+      margin-left: 1rem;
+    }
+
+    /* admin panel styles */
+    .admin-login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2.5rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      border: 2px solid #ff8c42;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 1rem 0;
+      border-radius: 60px;
+      border: 1px solid #ffcfaa;
+    }
+
+    .login-card button {
+      background: #000;
+      color: #ff8c42;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .error-msg {
+      color: #ff4400;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    /* upload section (admin only) */
+    .upload-section {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #ffd9b5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: flex-end;
+      margin-top: 1rem;
+    }
+
+    .form-group {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.75rem;
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #5a3a22;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 60px;
+      border: 1px solid #ffcfaa;
+      background: #fffcf8;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #000;
+      color: #ff8c42;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #ff8c42;
+      color: #000;
+    }
+
+    .btn-danger {
+      background: #2c1a0e;
+      color: #ffaa66;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    .status-msg {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #ff6400;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, #1f1b16, #000000);
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 2rem;
+      color: white;
+    }
+
+    .whatsapp-link {
+      background: #ff8c42;
+      display: inline-block;
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      color: #000;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      border-top: 1px solid #ffcd9a;
+      padding-top: 2rem;
+      text-align: center;
+      color: #6b4e31;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      color: #ff8c42;
+      border: none;
+      border-radius: 30px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      font-weight: bold;
+      z-index: 10;
+    }
+    .delete-btn:hover {
+      background: #ff8c42;
+      color: black;
+      transform: scale(1.05);
+    }
+
+    .empty-portfolio {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem;
+      background: #f9f2ea;
+      border-radius: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .navbar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-soft"></div>
+
+<!-- ==================== PAGE 1: HOME ==================== -->
+<div id="homePage">
+  <div class="container">
+    <div class="navbar">
+      <div>
+        <div class="logo">KZT VISUAL STUDIO</div>
+        <div class="location">Pakistan · Est. by Zoxi, Kentor & talal</div>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link active" data-page="home">Home</a>
+        <a class="nav-link" data-page="portfolio">Portfolio</a>
+        <a class="nav-link" data-page="admin" id="adminNavLink">Admin Panel 🔒</a>
+        <a href="https://www.instagram.com/kzt_visual?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank" class="instagram-btn">📷 Instagram</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 style="font-size: clamp(2.8rem, 8vw, 5rem); font-weight: 800;">We make brands look,<br>sound & speak louder.</h1>
+      <div style="border-left: 4px solid #ff8c42; padding-left: 1.2rem; margin: 1rem 0;">
+        KZT Visual is a Pakistani creative agency crafting graphic design, video edits, beats and scripts that actually move the needle.
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 2rem 0;">
+        <span class="filter-btn" style="background:#ff8c42; border-color:#ff8c42;">Graphic Design</span>
+        <span class="filter-btn">Video Editing</span>
+        <span class="filter-btn">Beat Making</span>
+        <span class="filter-btn">Script Writing</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin: 3rem 0; background: #ffffffd9; border-radius: 2rem; padding: 2rem;">
+      <div style="flex:2">
+        <h2>Who we are</h2>
+        <p>A three-person studio out of Pakistan, building work that punches above its weight.</p>
+      </div>
+      <div style="flex:1.5">
+        <div style="border-left: 2px solid #ff8c42; padding-left: 1rem; margin-bottom: 1rem;"><div style="font-weight:800;">Zoxi</div><div style="color:#ff8c42;">Design & direction</div></div>
+        <div style="border-left: 2px solid #ff8c42; padding-left: 1rem; margin-bottom: 1rem;"><div style="font-weight:800;">Kentor</div><div style="color:#ff8c42;">Video & motion</div></div>
+        <div style="border-left: 2px solid #ff8c42; padding-left: 1rem;"><div style="font-weight:800;">talal</div><div style="color:#ff8c42;">Sound & scripts</div></div>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <h3>Got a brief? Let's make something loud.</h3>
+      <p>We reply on WhatsApp within hours.</p>
+      <a href="https://wa.me/923183100770?text=Hi%20KZT%20Visual!%20I%20have%20a%20creative%20brief" target="_blank" class="whatsapp-link">📱 +92 318 3100770</a>
+    </div>
+    <footer>© 2025 KZT Visual — Pakistan's Creative Agency</footer>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: PORTFOLIO (public view + delete only for admin) ==================== -->
+<div id="portfolioPage" style="display: none;">
+  <div class="container">
+    <div class="navbar">
+      <div><div class="logo">KZT VISUAL STUDIO</div><div class="location">Pakistan · Est. by Zoxi, Kentor & talal</div></div>
+      <div class="nav-links">
+        <a class="nav-link" data-page="home">Home</a>
+        <a class="nav-link active" data-page="portfolio">Portfolio</a>
+        <a class="nav-link" data-page="admin" id="adminNavLink2">Admin Panel 🔒</a>
+        <a href="https://www.instagram.com/kzt_visual?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank" class="instagram-btn">📷 Instagram</a>
+      </div>
+    </div>
+
+    <h1 style="font-size: 2.5rem; font-weight: 800;">🎨 Portfolio Gallery</h1>
+    <p>Browse our creative work — Graphic Design, Video Edits, Beats, Scripts.</p>
+
+    <div class="filter-bar" id="categoryFilterBar">
+      <button class="filter-btn active-filter" data-filter="all">✨ All Categories</button>
+      <button class="filter-btn" data-filter="graphic-design">🎨 Graphic Design</button>
+      <button class="filter-btn" data-filter="video-editing">🎬 Video Editing</button>
+      <button class="filter-btn" data-filter="beat-making">🎧 Beat Making</button>
+      <button class="filter-btn" data-filter="script-writing">✍️ Script Writing</button>
+    </div>
+
+    <div id="portfolioGrid" class="portfolio-grid">
+      <div class="empty-portfolio">Loading portfolio items...</div>
+    </div>
+
+    <div class="cta-card" style="margin-top: 2rem;">
+      <p>Admin? <a href="#" data-page="admin" style="color:#ff8c42; font-weight:700;">Login to upload & manage →</a></p>
+    </div>
+    <footer>© 2025 KZT Visual — Portfolio</footer>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: ADMIN PANEL (upload + delete, protected) ==================== -->
+<div id="adminPage" style="display: none;">
+  <div class="container">
+    <div class="navbar">
+      <div><div class="logo">KZT VISUAL STUDIO</div><div class="location">Admin Control</div></div>
+      <div class="nav-links">
+        <a class="nav-link" data-page="home">Home</a>
+        <a class="nav-link" data-page="portfolio">Portfolio</a>
+        <a class="nav-link active" data-page="admin">Admin Panel</a>
+        <a href="https://www.instagram.com/kzt_visual?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" target="_blank" class="instagram-btn">📷 Instagram</a>
+      </div>
+    </div>
+
+    <div class="upload-section">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-weight: 800;">🔐 Admin Studio Manager</h2>
+        <button id="logoutAdminBtn" class="btn-danger">🚪 Logout</button>
+      </div>
+      <p style="margin: 1rem 0 0.5rem 0;">Upload new work to portfolio — image, video, or audio.</p>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>🎯 Work Category *</label>
+          <select id="uploadCategory">
+            <option value="graphic-design">Graphic Design</option>
+            <option value="video-editing">Video Editing</option>
+            <option value="beat-making">Beat Making</option>
+            <option value="script-writing">Script Writing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>📁 Media File (Image/Video/Audio)</label>
+          <input type="file" id="uploadFile" accept="image/*,video/*,audio/*">
+        </div>
+        <div>
+          <button id="submitUploadBtn" class="btn-primary">🚀 Upload to Portfolio</button>
+        </div>
+      </div>
+      <div id="uploadStatusMsg" class="status-msg"></div>
+    </div>
+
+    <h3 style="margin: 1rem 0;">📋 Manage Existing Work (click ✕ to delete)</h3>
+    <div id="adminPortfolioGrid" class="portfolio-grid">
+      <div class="empty-portfolio">Loading portfolio items...</div>
+    </div>
+
+    <footer>© 2025 KZT Visual — Admin Panel</footer>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div id="adminLoginModal" class="admin-login-overlay" style="display: none;">
+  <div class="login-card">
+    <h2 style="color:#ff8c42;">🔐 Admin Login</h2>
+    <p>Enter credentials to access upload panel</p>
+    <input type="password" id="adminPasswordInput" placeholder="Admin Password" autocomplete="off">
+    <button id="adminLoginBtn">Login</button>
+    <div id="loginError" class="error-msg"></div>
+  </div>
+</div>
+
+<script>
+  // ---------- GLOBAL STORAGE ----------
+  let portfolioItems = [];
+  let isAdminLoggedIn = false;
+  const ADMIN_PASSWORD = "kzt-2026";  // admin password (hidden from UI)
+
+  // Load from localStorage
+  function loadPortfolio() {
+    const stored = localStorage.getItem('kzt_portfolio_items');
+    if (stored) {
+      try {
+        portfolioItems = JSON.parse(stored);
+      } catch(e) { portfolioItems = []; }
+    }
+    if (!portfolioItems || portfolioItems.length === 0) {
+      portfolioItems = [
+        { id: 'demo1', name: 'Brand Poster - Electric Energy', category: 'graphic-design', fileType: 'image', dataURL: 'https://placehold.co/400x300/ff8c42/white?text=Graphic+Design', mime: 'image/jpeg', timestamp: Date.now() },
+        { id: 'demo2', name: 'Cinematic Reel - City Lights', category: 'video-editing', fileType: 'video', dataURL: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', mime: 'video/mp4', timestamp: Date.now() },
+        { id: 'demo3', name: 'LoFi Beat - Midnight Vibe', category: 'beat-making', fileType: 'audio', dataURL: 'https://samplelib.com/lib/preview/mp3/sample-3s.mp3', mime: 'audio/mpeg', timestamp: Date.now() },
+        { id: 'demo4', name: 'Ad Script - Viral Hook Concept', category: 'script-writing', fileType: 'image', dataURL: 'https://placehold.co/400x300/000000/ff8c42?text=Script+Mockup', mime: 'image/jpeg', timestamp: Date.now() }
+      ];
+      savePortfolio();
+    }
+  }
+
+  function savePortfolio() {
+    localStorage.setItem('kzt_portfolio_items', JSON.stringify(portfolioItems));
+  }
+
+  function getCategoryDisplay(cat) {
+    const map = {
+      'graphic-design': 'Graphic Design',
+      'video-editing': 'Video Editing',
+      'beat-making': 'Beat Making',
+      'script-writing': 'Script Writing'
+    };
+    return map[cat] || cat;
+  }
+
+  let currentFilter = 'all';
+  
+  // Render portfolio (public, no delete buttons)
+  function renderPortfolioGrid() {
+    const grid = document.getElementById('portfolioGrid');
+    if (!grid) return;
+    let filtered = [...portfolioItems];
+    if (currentFilter !== 'all') {
+      filtered = portfolioItems.filter(item => item.category === currentFilter);
+    }
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-portfolio">✨ No work in this category. Check back later.</div>`;
+      return;
+    }
+    let html = '';
+    filtered.forEach(item => {
+      const isImage = item.fileType === 'image' || (item.mime && item.mime.startsWith('image/'));
+      const isVideo = item.fileType === 'video' || (item.mime && item.mime.startsWith('video/'));
+      const isAudio = item.fileType === 'audio' || (item.mime && item.mime.startsWith('audio/'));
+      let previewHtml = '';
+      if (isImage) previewHtml = `<img src="${item.dataURL}" alt="${escapeHtml(item.name)}" style="width:100%; height:100%; object-fit:cover;">`;
+      else if (isVideo) previewHtml = `<video controls style="width:100%; height:100%; object-fit:cover;"><source src="${item.dataURL}" type="${item.mime || 'video/mp4'}"></video>`;
+      else if (isAudio) previewHtml = `<div style="display:flex; align-items:center; justify-content:center; background:#2c241e; height:100%;"><audio controls src="${item.dataURL}" style="width:90%;"></audio></div>`;
+      else previewHtml = `<div style="background:#ff8c4220; padding:2rem;">🎵 media</div>`;
+      html += `<div class="portfolio-card"><div class="media-preview">${previewHtml}</div><div class="card-info"><div class="card-title">${escapeHtml(item.name.substring(0, 40))}</div><div class="card-category">${getCategoryDisplay(item.category)}</div></div></div>`;
+    });
+    grid.innerHTML = html;
+  }
+
+  // Admin render with delete buttons
+  function renderAdminGrid() {
+    const grid = document.getElementById('adminPortfolioGrid');
+    if (!grid) return;
+    if (portfolioItems.length === 0) {
+      grid.innerHTML = `<div class="empty-portfolio">No items. Upload your first work.</div>`;
+      return;
+    }
+    let html = '';
+    portfolioItems.forEach(item => {
+      const isImage = item.fileType === 'image' || (item.mime && item.mime.startsWith('image/'));
+      const isVideo = item.fileType === 'video' || (item.mime && item.mime.startsWith('video/'));
+      const isAudio = item.fileType === 'audio' || (item.mime && item.mime.startsWith('audio/'));
+      let previewHtml = '';
+      if (isImage) previewHtml = `<img src="${item.dataURL}" alt="${escapeHtml(item.name)}" style="width:100%; height:100%; object-fit:cover;">`;
+      else if (isVideo) previewHtml = `<video controls style="width:100%; height:100%; object-fit:cover;"><source src="${item.dataURL}" type="${item.mime || 'video/mp4'}"></video>`;
+      else if (isAudio) previewHtml = `<div style="display:flex; align-items:center; justify-content:center; background:#2c241e; height:100%;"><audio controls src="${item.dataURL}" style="width:90%;"></audio></div>`;
+      else previewHtml = `<div style="background:#ff8c4220; padding:2rem;">media</div>`;
+      html += `<div class="portfolio-card" data-id="${item.id}"><button class="delete-btn" data-id="${item.id}" title="Delete">✕</button><div class="media-preview">${previewHtml}</div><div class="card-info"><div class="card-title">${escapeHtml(item.name.substring(0, 40))}</div><div class="card-category">${getCategoryDisplay(item.category)}</div></div></div>`;
+    });
+    grid.innerHTML = html;
+    document.querySelectorAll('#adminPortfolioGrid .delete-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-id');
+        if (id && confirm('Delete this item permanently?')) {
+          portfolioItems = portfolioItems.filter(i => i.id !== id);
+          savePortfolio();
+          renderAdminGrid();
+          renderPortfolioGrid(); // sync public view
+        }
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) { return m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;'); });
+  }
+
+  // Upload (admin only)
+  function uploadNewWork() {
+    const categorySelect = document.getElementById('uploadCategory');
+    const fileInput = document.getElementById('uploadFile');
+    const statusDiv = document.getElementById('uploadStatusMsg');
+    const selectedCategory = categorySelect.value;
+    const file = fileInput.files[0];
+    if (!file) { statusDiv.innerHTML = '⚠️ Select a file.'; return; }
+    const allowedTypes = ['image/jpeg','image/png','image/jpg','image/gif','video/mp4','video/quicktime','audio/mpeg','audio/wav','audio/mp3'];
+    if (!allowedTypes.includes(file.type)) { statusDiv.innerHTML = '📛 Unsupported format.'; return; }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataURL = ev.target.result;
+      let fileTypeCategory = 'image';
+      if (file.type.startsWith('video/')) fileTypeCategory = 'video';
+      else if (file.type.startsWith('audio/')) fileTypeCategory = 'audio';
+      const newItem = { id: Date.now() + '-' + Math.random().toString(36).substr(2, 10), name: file.name, category: selectedCategory, fileType: fileTypeCategory, dataURL: dataURL, mime: file.type, timestamp: Date.now() };
+      portfolioItems.unshift(newItem);
+      savePortfolio();
+      statusDiv.innerHTML = `✅ "${file.name}" uploaded to ${getCategoryDisplay(selectedCategory)}!`;
+      fileInput.value = '';
+      renderAdminGrid();
+      renderPortfolioGrid();
+      setTimeout(() => { if (statusDiv) statusDiv.innerHTML = ''; }, 2500);
+    };
+    reader.onerror = () => { statusDiv.innerHTML = 'File read error.'; };
+    reader.readAsDataURL(file);
+  }
+
+  // Admin login modal logic
+  function showAdminLogin() {
+    document.getElementById('adminLoginModal').style.display = 'flex';
+  }
+  function hideAdminLogin() { document.getElementById('adminLoginModal').style.display = 'none'; }
+  
+  function attemptAdminLogin() {
+    const pass = document.getElementById('adminPasswordInput').value;
+    if (pass === ADMIN_PASSWORD) {
+      isAdminLoggedIn = true;
+      hideAdminLogin();
+      showPage('admin');
+      renderAdminGrid();
+    } else {
+      document.getElementById('loginError').innerText = 'Wrong password. Access denied.';
+    }
+  }
+
+  function logoutAdmin() {
+    isAdminLoggedIn = false;
+    showPage('home');
+  }
+
+  // PAGE ROUTING with admin protection
+  function showPage(pageId) {
+    const home = document.getElementById('homePage');
+    const portfolio = document.getElementById('portfolioPage');
+    const admin = document.getElementById('adminPage');
+    home.style.display = 'none';
+    portfolio.style.display = 'none';
+    admin.style.display = 'none';
+    if (pageId === 'home') home.style.display = 'block';
+    else if (pageId === 'portfolio') { portfolio.style.display = 'block'; renderPortfolioGrid(); }
+    else if (pageId === 'admin') {
+      if (isAdminLoggedIn) { admin.style.display = 'block'; renderAdminGrid(); }
+      else { showAdminLogin(); }
+    }
+    document.querySelectorAll('.nav-link').forEach(link => {
+      const lp = link.getAttribute('data-page');
+      if (lp === pageId) link.classList.add('active');
+      else link.classList.remove('active');
+    });
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = link.getAttribute('data-page');
+        if (page) showPage(page);
+      });
+    });
+    document.getElementById('categoryFilterBar')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (btn) {
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('#categoryFilterBar .filter-btn').forEach(b => b.classList.remove('active-filter'));
+        btn.classList.add('active-filter');
+        renderPortfolioGrid();
+      }
+    });
+    document.getElementById('submitUploadBtn')?.addEventListener('click', uploadNewWork);
+    document.getElementById('adminLoginBtn')?.addEventListener('click', attemptAdminLogin);
+    document.getElementById('logoutAdminBtn')?.addEventListener('click', logoutAdmin);
+    document.querySelectorAll('[data-page]').forEach(el => {
+      if (el.classList && el.classList.contains('nav-link')) return;
+      el.addEventListener('click', (e) => { const pg = el.getAttribute('data-page'); if (pg) { e.preventDefault(); showPage(pg); } });
+    });
+    // close modal on outside click? optional
+    window.addEventListener('click', (e) => { if (e.target === document.getElementById('adminLoginModal')) hideAdminLogin(); });
+  }
+
+  loadPortfolio();
+  bindEvents();
+  showPage('home');
+</script>
+</body>
+</html>
